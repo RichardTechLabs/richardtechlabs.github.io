@@ -142,12 +142,35 @@ header{position:sticky;top:0;background:#151a18f5;backdrop-filter:blur(14px);z-i
 .skip-link{position:absolute;top:8px;left:8px;padding:10px 14px;background:#d5f86a;color:#151a18;transform:translateY(-160%);z-index:100;font-weight:700;border-radius:4px;text-decoration:none}.skip-link:focus{transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .route-reference{margin:15px 0;padding:14px 15px;border:1px solid #ced9c6;background:#eff4e9;border-radius:5px;color:#243b29}.route-reference h4{margin:0 0 6px;font-size:15px}.route-reference p{margin:7px 0;font-size:13px;line-height:1.6}.route-reference pre{margin:10px 0;background:#17261c;color:#d5f86a;border-radius:5px;padding:10px;overflow:auto;white-space:pre;font-size:11px;line-height:1.6}.route-reference code{font-family:var(--mono);overflow-wrap:anywhere}
+
+/* Consistent portfolio navigation and optional section shortcuts */
+.portfolio-nav{gap:clamp(14px,2.6vw,34px)!important;align-items:center;justify-content:flex-end}
+.portfolio-nav a{font-size:clamp(12px,1.2vw,14px)!important;font-weight:650;padding:8px 0;white-space:nowrap;position:relative;line-height:1.3}
+.portfolio-nav a[aria-current="page"]{color:var(--lime)!important}
+.portfolio-nav a[aria-current="page"]:after{content:"";height:2px;background:var(--lime);position:absolute;bottom:0;left:0;right:0;border-radius:2px}
+.portfolio-nav a:hover{color:var(--lime)}
+.page-jump{margin:0 0 24px;padding:0 0 10px;border-bottom:1px solid #d7e1d2}
+.page-jump summary{font:650 13px/1.45 var(--sans,system-ui);color:#3e5740;cursor:pointer;padding:8px 0;list-style-position:inside;max-width:max-content}
+.page-jump summary:focus-visible{outline:2px solid #6b924f;outline-offset:4px}
+.page-jump[open] summary{margin-bottom:12px}
+.page-jump .role-nav,.page-jump .interview-index{margin:0 0 4px}
+@media(max-width:850px){.portfolio-nav{justify-content:flex-start;gap:14px!important}}
+@media(max-width:460px){.portfolio-nav{gap:12px!important}.portfolio-nav a{font-size:12px!important;padding:6px 0}}
+
+.portfolio-handoff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:26px auto 42px;padding:0;gap:12px}
+.portfolio-handoff a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;min-width:0;border:1px solid #c1d1b9;border-radius:7px;background:#f5f8ef;color:#243f28;text-decoration:none;transition:background .2s,border-color .2s}
+.portfolio-handoff a:hover{background:#e7f0df;border-color:#749560}
+.portfolio-handoff a span{display:block}
+.portfolio-handoff .handoff-direction{font:700 10px/1.4 var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:#597c48;margin-bottom:5px}
+.portfolio-handoff .handoff-name{font-size:clamp(15px,2vw,19px);font-weight:750;letter-spacing:-.025em;line-height:1.25}
+.portfolio-handoff .handoff-arrow{font-size:21px;color:#365f2d;flex-shrink:0}
+@media(max-width:600px){.portfolio-handoff{grid-template-columns:1fr;gap:9px;margin:20px auto 32px}.portfolio-handoff a{padding:15px 17px}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="shell nav"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">R//</span> Rivera<em>Tech</em>Labs</a><nav class="navlinks" aria-label="Navigation"><a href="index.html">Home</a><a href="#case-study">Case study</a><a href="#ccna-labs">CLI labs</a><a href="#projects">Project roadmap</a><a href="videos.html">Media portfolio</a><a href="index.html#contact">Contact</a><a class="external" href="https://github.com/RichardTechLabs">GitHub ↗</a></nav></div></header>
+<header><div class="shell nav"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">R//</span> Rivera<em>Tech</em>Labs</a><nav class="navlinks portfolio-nav" aria-label="Primary navigation"><a href="index.html#experience">Career</a><a href="networking-labs.html" aria-current="page">Technical Work</a><a href="videos.html">Digital Media</a><a href="index.html#contact">Contact</a></nav></div></header>
 <main id="main">
 <section class="hero technical-hero"><div class="shell hero-grid"><div><p class="kicker">Richard Rivera / Technical portfolio</p><h1>Prove the <br><span>network works.</span></h1><p class="lead">Explore my IPv4 networking case study, interactive Cisco IOS study labs, and personal project roadmap across networking, cybersecurity and applied AI. See the completed static-routing exercise, then explore the practice simulations and planned technical projects.</p><div class="actions"><a class="btn" href="#case-study">View networking case study ↗</a><a class="btn outline" href="#ccna-labs">Launch CLI labs</a></div></div><aside class="tech-overview" aria-label="Interactive lab overview"><div><strong>6</strong><span>Interactive Cisco IOS practice labs</span></div><div><strong>99</strong><span>Command objectives with immediate feedback</span></div></aside></div></section>
 <section class="paper section" id="case-study"><div class="shell"><div class="section-top"><div><h2>Networking case study.</h2></div><p>Hands-on Packet Tracer configuration and troubleshooting with an interactive reconstruction of a routing fault.</p></div><article class="case"><div class="case-copy"><span class="state">Completed personal lab · supporting files pending</span><h3>IPv4 Network Deployment &amp; Connectivity Troubleshooting</h3><p>Objective: connect two separate IPv4 networks, configure static routes and troubleshoot connectivity across routers.</p><ul><li>Configured IPv4 interfaces and static routing in Cisco Packet Tracer.</li><li>Verified communication between PCs on different LANs.</li><li>Removed R2’s route to the remote LAN to reproduce and diagnose a connectivity fault.</li></ul><div class="tags"><span>Cisco IOS</span><span>IPv4</span><span>Static routing</span><span>Packet Tracer</span></div><p class="evidence"><strong>Recorded lab result (November 1, 2026):</strong> 4 of 4 ping replies before the fault; 0 of 4 after removing R2’s route to the remote LAN. The error was “Destination host unreachable.”</p><div class="route-reference"><h4>Configuration reference</h4><p>Static routes reconstructed from my lab notes:</p><pre><code>R1(config)# ip route 192.168.20.0 255.255.255.0 10.0.12.2
@@ -197,7 +220,7 @@ Ready to simulate PC2 → PC1.</div><div class="demo-actions"><button class="btn
 </div><p class="project-note" id="filter-count" role="status">Showing 3 projects.</p>
 <p class="roadmap-note">All three projects are proposed personal portfolio work using lab or synthetic data. The interactive Cisco IOS exercises and completed static-routing case study above are separate from this roadmap.</p>
 </div></section>
-<div class="shell technical-back"><a class="btn outline" href="index.html">← Back to professional portfolio</a></div>
+<nav class="shell portfolio-handoff" aria-label="Continue exploring the portfolio"><a href="index.html#experience"><span class="handoff-arrow" aria-hidden="true">←</span><span><span class="handoff-direction">Previous</span><span class="handoff-name">Career experience</span></span></a><a href="videos.html"><span><span class="handoff-direction">Next</span><span class="handoff-name">Digital media &amp; applied AI</span></span><span class="handoff-arrow" aria-hidden="true">→</span></a></nav>
 </main>
 <footer class="footer"><div class="shell"><span>© 2026 Richard Rivera / Rivera Tech Labs</span><span>Independent portfolio · Career experience and personal lab work</span></div><div class="shell footer-links"><div class="footer-contact"><a href="mailto:for.hire.rrivera@gmail.com?subject=Employment%20Inquiry">Employment inquiries: for.hire.rrivera@gmail.com</a><a href="https://www.credly.com/users/richard-rivera.0c69c364" target="_blank" rel="noopener noreferrer">Credly credentials ↗</a></div><a class="visit-counter-link" href="https://hits.sh/richardtechlabs.github.io/networking-labs.html/" data-visit-counter="https://hits.sh/richardtechlabs.github.io/networking-labs.html.svg?style=flat-square&amp;label=Page%20views&amp;color=466e39&amp;labelColor=283a30" target="_blank" rel="noopener noreferrer" aria-label="View page statistics"><span>Page view statistics</span></a></div></footer>
 <script>
